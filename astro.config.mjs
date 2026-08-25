@@ -4,7 +4,7 @@ import sitemap from "@astrojs/sitemap";
 import tailwind from "@astrojs/tailwind";
 
 export default defineConfig({
-  site: "https://cerrajero24.es",
+  site: "https://cerrajero24.mx",
   integrations: [mdx(), sitemap(), tailwind()],
   markdown: {
     shikiConfig: {
