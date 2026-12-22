@@ -30,7 +30,7 @@ const posts = (await getCollection("blog", ({ data }) => !data.draft))
                 ))}
               </div>
               <h2 class="text-xl font-bold text-secondary mb-2">
-                <a href={`/blog/${post.slug}`} class="hover:text-primary transition-colors">
+                <a href={`/blog/${post.id}`} class="hover:text-primary transition-colors">
                   {post.data.title}
                 </a>
               </h2>
@@ -43,7 +43,7 @@ const posts = (await getCollection("blog", ({ data }) => !data.draft))
                     day: "numeric",
                   })}
                 </time>
-                <a href={`/blog/${post.slug}`} class="text-primary font-semibold hover:underline">
+                <a href={`/blog/${post.id}`} class="text-primary font-semibold hover:underline">
                   Leer más →
                 </a>
               </div>
