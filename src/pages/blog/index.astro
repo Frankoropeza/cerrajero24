@@ -37,7 +37,7 @@ const posts = (await getCollection("blog", ({ data }) => !data.draft))
               <p class="text-gray-600 text-sm mb-3">{post.data.description}</p>
               <div class="flex items-center justify-between text-sm text-gray-400">
                 <time datetime={post.data.pubDate.toISOString()}>
-                  {post.data.pubDate.toLocaleDateString("es-ES", {
+                  {post.data.pubDate.toLocaleDateString("es-MX", {
                     year: "numeric",
                     month: "long",
                     day: "numeric",

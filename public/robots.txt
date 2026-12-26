@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://cerrajero24.es/sitemap-index.xml
+Sitemap: https://cerrajero24.mx/sitemap-index.xml
