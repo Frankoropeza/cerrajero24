@@ -4,7 +4,7 @@ const s = (slug: string, t: string) => `<a href="/servicios/${slug}/">${t}</a>`;
 export const PORTADA: Pregunta[] = [
   { q: '¿Atienden las 24 horas?', a: 'Sí. El servicio está disponible las 24 horas del día, los 365 días del año, incluidos los festivos.' },
   { q: '¿En cuánto tiempo llega el cerrajero?', a: 'En menos de 30 minutos en zonas metropolitanas. Una referencia clara de tu ubicación ayuda a cumplirlo.' },
-  { q: '¿Cuánto cuesta un cerrajero a domicilio?', a: 'Depende del tipo de cerradura, del trabajo y de las piezas. El precio se acuerda contigo antes de empezar, sin sorpresas al final.' },
+  { q: '¿Cuánto cuesta un cerrajero a domicilio?', a: 'Depende del tipo de cerradura, del trabajo y de las piezas. El presupuesto es gratuito y el precio se acuerda contigo antes de empezar.' },
   { q: '¿Van a dañar mi puerta?', a: `La ${s('apertura-de-puertas', 'apertura de puertas')} empieza por técnicas que no dañan. Si hace falta cambiar una pieza, se te avisa antes.` },
   { q: '¿Qué pasa si no logran abrir?', a: 'Si no te abrimos, no pagas la apertura.' },
   { q: '¿Qué necesito tener a la mano?', a: 'Una identificación y algo que acredite que vives, trabajas o tienes autorización en el lugar. Para un auto, la tarjeta de circulación.' },

@@ -40,7 +40,7 @@ export const SERVICIOS: Servicio[] = [
     ],
     faq: [
       { q: '¿Pueden abrir mi puerta sin romper la chapa?', a: 'En muchos casos sí, sobre todo si la puerta solo se cerró de golpe. Cuando la cerradura está dañada puede ser necesario cambiar el cilindro, y se te avisa antes de hacerlo.' },
-      { q: '¿Cuánto tardan en llegar?', a: 'La respuesta es en menos de 30 minutos en zonas metropolitanas. Da una referencia clara de tu calle para que te encuentren más rápido.' },
+      { q: '¿Cuánto tardan en llegar?', a: 'El tiempo depende de tu zona y del tránsito: pide un estimado al llamar. Da una referencia clara de tu calle para que te encuentren más rápido.' },
       { q: '¿Atienden de madrugada y en días festivos?', a: 'Sí. El servicio funciona las 24 horas, los 365 días del año.' },
       { q: '¿Qué pasa si mi identificación está adentro?', a: 'Dilo al llamar. Puedes mostrarla cuando se abra la puerta o apoyarte en un vecino o en el administrador del edificio.' },
       { q: '¿Hay que cambiar la cerradura después de abrir?', a: `Solo si quedó dañada o si perdiste las llaves en la calle. En ese caso conviene un ${a('cambio-de-cerraduras', 'cambio de cerradura o cilindro')}.` },
@@ -159,16 +159,16 @@ export const SERVICIOS: Servicio[] = [
   },
   {
     slug: 'duplicado-de-llaves', nombre: 'Duplicado de llaves', ancla: 'Duplicado de llaves de seguridad y con chip',
-    texto: 'Copias de llaves de seguridad, llaves de auto con chip, controles de garage y tarjetas de proximidad.',
+    texto: 'Copias de llaves de seguridad, llaves de auto con chip, controles de portón y tarjetas de proximidad.',
     foto: 'duplicado-de-llaves-maquina', foto2: 'prueba-de-llave-nueva-puerta',
     titulo: 'Duplicado de llaves · Seguridad y chip · Cerrajero 24',
-    descripcion: 'Duplicado de llaves de seguridad, llaves de auto con chip, controles de garage y tarjetas: qué llevar, cómo se prueba la copia y qué puede impedirla.',
+    descripcion: 'Duplicado de llaves de seguridad, llaves de auto con chip, controles de portón y tarjetas: qué llevar, cómo se prueba la copia y qué puede impedirla.',
     h1: 'Duplicado de llaves, controles y tarjetas',
     entrada: 'Una copia bien cortada entra y gira igual que la original. Las llaves de seguridad, las de chip y las tarjetas piden además un dato o una programación.',
     secciones: [
       { h: 'Copia desde la llave original', p: ['Lleva la llave más nueva que tengas. Una copia de otra copia arrastra el desgaste y termina por atorarse. Si solo queda una llave gastada, dilo: a veces conviene trabajar a partir de la cerradura.'] },
-      { h: 'Llaves con tarjeta de propiedad', p: ['Algunas llaves de alta seguridad se copian solo con la tarjeta que venía con la cerradura. Es una protección a tu favor: nadie puede sacar una copia sin que lo sepas. Guarda la tarjeta en un lugar distinto al de las llaves.'] },
-      { h: 'Llaves de auto, controles y tarjetas', p: ['La llave de auto con chip necesita corte y programación; sin la segunda parte, abre la puerta pero el motor no enciende. En controles de garage y tarjetas de proximidad se revisa si el código se puede copiar o si lo tiene que dar de alta el administrador.'] },
+      { h: 'Llaves con tarjeta de propiedad', p: ['Algunas llaves de alta seguridad se copian solo con la tarjeta que venía con la cerradura. Ese requisito lo pone el fabricante y dificulta las copias sin permiso. Guarda la tarjeta en un lugar distinto al de las llaves.'] },
+      { h: 'Llaves de auto, controles y tarjetas', p: ['La llave de auto con chip necesita corte y programación; sin la segunda parte, abre la puerta pero el motor no enciende. En controles de portón y tarjetas de proximidad se revisa si el código se puede copiar o si lo tiene que dar de alta el administrador.'] },
     ],
     tabla: { titulo: 'Qué llevar para cada copia', cab: ['Tipo', 'Qué se necesita', 'Cómo se prueba'], filas: [
       ['Llave plana', 'Llave original', 'En la cerradura, sin forzar'],
@@ -189,7 +189,7 @@ export const SERVICIOS: Servicio[] = [
       { q: '¿Hacen llaves de auto con chip?', a: 'Sí. Comparte marca, modelo y año para confirmar si se puede programar.' },
       { q: '¿Cuántas copias conviene tener?', a: 'Una por persona y una de respaldo con alguien de confianza, fuera de tu casa.' },
       { q: '¿Se pueden copiar las tarjetas del edificio?', a: 'Algunas sí. Otras tienen un código que solo da de alta la administración.' },
-      { q: '¿Copian controles de garage?', a: 'Sí, cuando el equipo lo permite. Lleva un control que funcione y anota la marca del motor.' },
+      { q: '¿Copian controles de portón?', a: 'Sí, cuando el equipo lo permite. Lleva un control que funcione y anota la marca del motor.' },
       { q: '¿Dónde guardo la llave de repuesto?', a: 'Con un familiar o vecino de confianza. Evita el tapete, la maceta y el medidor: son los primeros lugares donde se busca.' },
     ],
   },
