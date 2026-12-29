@@ -1,139 +1,91 @@
 ---
-import BaseLayout from "@/layouts/BaseLayout.astro";
-import HeroSection from "@/components/HeroSection.astro";
-import ServiceCard from "@/components/ServiceCard.astro";
-
-const servicios = [
-  {
-    title: "Apertura de Puertas",
-    description: "Abrimos tu puerta sin daños en menos de 30 minutos. Técnicas no destructivas para todo tipo de cerraduras.",
-    icon: "🚪",
-    urgent: true,
-  },
-  {
-    title: "Cambio de Cerraduras",
-    description: "Instalación de cerraduras de alta seguridad. Bombines antibumping y antiextracción de las mejores marcas.",
-    icon: "🔒",
-    urgent: false,
-  },
-  {
-    title: "Apertura de Coches",
-    description: "¿Te dejaste las llaves dentro del coche? Abrimos cualquier vehículo sin dañar la cerradura ni la carrocería.",
-    icon: "🚗",
-    urgent: true,
-  },
-  {
-    title: "Cajas Fuertes",
-    description: "Apertura, reparación e instalación de cajas fuertes de todas las marcas y niveles de seguridad.",
-    icon: "🏦",
-    urgent: false,
-  },
-  {
-    title: "Duplicado de Llaves",
-    description: "Copias de llaves de seguridad, llaves de coche con chip, mandos de garaje y tarjetas de proximidad.",
-    icon: "🔑",
-    urgent: false,
-  },
-  {
-    title: "Emergencias 24H",
-    description: "Servicio de cerrajería urgente disponible las 24 horas del día, los 365 días del año. Siempre cerca de ti.",
-    icon: "🆘",
-    urgent: true,
-  },
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Foto from '@/components/Foto.astro';
+import Hero from '@/components/Hero.astro';
+import Preguntas from '@/components/Preguntas.astro';
+import Servicios from '@/components/Servicios.astro';
+import Tabla from '@/components/Tabla.astro';
+import { CONTACT, LLAMAR } from '@/config/site';
+import { PORTADA } from '@/data/preguntas';
+const RAZONES = [
+  { t: 'Disponibles las 24 horas', d: 'Atendemos emergencias a cualquier hora del día o de la noche, los 365 días del año.', href: '/contacto/', ancla: 'Contacto las 24 horas' },
+  { t: 'Llegamos en 30 minutos', d: 'Nuestros técnicos están distribuidos por toda la ciudad para ofrecer la respuesta más rápida.', href: '/servicios/apertura-de-puertas/', ancla: 'Apertura de puertas urgente' },
+  { t: 'Garantía por escrito', d: 'Todos nuestros trabajos incluyen garantía. Precio cerrado antes de empezar, sin sorpresas.', href: '/servicios/cambio-de-cerraduras/', ancla: 'Cambio de cerraduras con garantía' },
 ];
-
-const ventajas = [
-  {
-    title: "Disponibles 24 Horas",
-    description: "Atendemos emergencias a cualquier hora del día o de la noche, los 365 días del año.",
-    icon: "🕐",
-  },
-  {
-    title: "Llegamos en 30 Minutos",
-    description: "Nuestros técnicos están distribuidos por toda la ciudad para ofrecer la respuesta más rápida.",
-    icon: "⚡",
-  },
-  {
-    title: "Garantía por Escrito",
-    description: "Todos nuestros trabajos incluyen garantía. Presupuesto cerrado antes de empezar, sin sorpresas.",
-    icon: "✅",
-  },
+const PASOS = [
+  { t: 'Llamas y explicas', d: 'Di dónde estás, qué está cerrado y si hay alguien adentro.', href: '/contacto/', ancla: 'Datos para pedir un cerrajero' },
+  { t: 'Se revisa la cerradura', d: 'El cerrajero identifica el mecanismo y te propone la opción que menos toca la puerta.', href: '/servicios/apertura-de-puertas/', ancla: 'Tipos de apertura de puertas' },
+  { t: 'Acuerdas el precio', d: 'Conoces el costo antes de empezar y decides si se cambia alguna pieza.', href: '/servicios/cambio-de-cerraduras/', ancla: 'Opciones de cerraduras' },
+  { t: 'Pruebas las llaves', d: 'Abres y cierras tú, cuentas las copias y recibes tu garantía por escrito.', href: '/servicios/duplicado-de-llaves/', ancla: 'Copias de llaves' },
+];
+const CASOS = [
+  ['Me quedé fuera de casa', 'Di si la puerta tiene llave', 'Apertura de puertas'],
+  ['Perdí las llaves en la calle', 'Cambia el cilindro, no solo la copia', 'Cambio de cerraduras'],
+  ['Dejé las llaves en el auto', 'Ten a la mano modelo y ubicación', 'Apertura de autos'],
+  ['La caja no acepta la clave', 'Prueba con pilas nuevas y espera', 'Cajas fuertes'],
+  ['Solo me queda una llave', 'Haz la copia antes de perderla', 'Duplicado de llaves'],
 ];
 ---
+<BaseLayout titulo="Cerrajero 24 horas · Puertas, autos y cerraduras" descripcion="Cerrajero a domicilio las 24 horas en México: apertura de puertas en 30 minutos, cambio de cerraduras, autos, cajas fuertes y llaves. Precio acordado antes." foto="cerrajero-24-horas-puerta-noche" preguntas={PORTADA}>
+  <Hero foto="cerrajero-24-horas-puerta-noche" entrada="Abrimos tu puerta sin daños, sin esperas y con precio cerrado antes de empezar. Disponibles las 24 horas, los 365 días del año.">
+    <Fragment slot="titulo">Cerrajeros profesionales <em>en 30 minutos</em></Fragment>
+    <a class="btn btn--luz" href={CONTACT.tel}>{LLAMAR}</a>
+    <a class="btn btn--borde" href="/servicios/">Servicios de cerrajería</a>
+    <ul slot="pie" class="garantias"><li>Sin daños en tu puerta</li><li>Precio cerrado antes de empezar</li><li>Garantía escrita</li></ul>
+  </Hero>
 
-<BaseLayout
-  title="Cerrajería de Emergencia 24 Horas"
-  description="Servicio profesional de cerrajería 24 horas. Apertura de puertas en 30 minutos, cambio de cerraduras, coches y más. Llámanos al 900 123 456."
->
-  <!-- Hero -->
-  <HeroSection />
+  <Servicios titulo="Servicios de cerrajería a domicilio" intro="Soluciones profesionales para cualquier problema con cerraduras y llaves, en casa, en el auto o en el trabajo." urgencia />
 
-  <!-- Servicios -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-    <div class="text-center mb-12">
-      <h2 class="text-3xl md:text-4xl font-extrabold text-secondary mb-4">
-        Nuestros Servicios
-      </h2>
-      <p class="text-gray-600 max-w-2xl mx-auto">
-        Ofrecemos soluciones profesionales para cualquier problema con cerraduras y llaves.
-      </p>
-    </div>
-
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      {
-        servicios.map((servicio) => (
-          <ServiceCard
-            title={servicio.title}
-            description={servicio.description}
-            icon={servicio.icon}
-            urgent={servicio.urgent}
-          />
-        ))
-      }
-    </div>
-  </section>
-
-  <!-- Por qué elegirnos -->
-  <section class="bg-primary/5 py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-12">
-        <h2 class="text-3xl md:text-4xl font-extrabold text-secondary mb-4">
-          ¿Por Qué Elegirnos?
-        </h2>
-        <p class="text-gray-600 max-w-2xl mx-auto">
-          Miles de clientes confían en nosotros cada año para resolver sus emergencias de cerrajería.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        {
-          ventajas.map((v) => (
-            <div class="text-center">
-              <div class="text-5xl mb-4">{v.icon}</div>
-              <h3 class="text-xl font-bold text-secondary mb-2">{v.title}</h3>
-              <p class="text-gray-600">{v.description}</p>
-            </div>
-          ))
-        }
+  <section class="seccion seccion--suave" aria-labelledby="razones">
+    <div class="ancho">
+      <div class="titulo"><h2 id="razones">Por qué llamar a Cerrajero 24</h2><p>Miles de clientes confían en nosotros cada año para resolver sus emergencias de cerrajería.</p></div>
+      <div class="reticula reticula--media">
+        {RAZONES.map((r) => <div class="bloque"><h3>{r.t}</h3><p>{r.d}</p><a class="enlace" href={r.href}>{r.ancla}</a></div>)}
       </div>
     </div>
   </section>
 
-  <!-- CTA final -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-    <div class="bg-secondary rounded-3xl p-8 md:p-12 text-center text-white">
-      <h2 class="text-3xl md:text-4xl font-extrabold mb-4">
-        ¿Necesitas un cerrajero <span class="text-accent">ahora mismo</span>?
-      </h2>
-      <p class="text-gray-300 text-lg mb-8 max-w-2xl mx-auto">
-        No importa la hora. Llámanos y un profesional estará en tu puerta en menos de 30 minutos.
-      </p>
-      <a
-        href="tel:900123456"
-        class="inline-flex items-center gap-3 bg-accent hover:bg-yellow-300 text-secondary font-extrabold text-2xl px-10 py-5 rounded-2xl shadow-xl transition-all hover:scale-105"
-      >
-        📞 Llamar Ahora - 900 123 456
-      </a>
+  <section class="seccion" aria-labelledby="proceso">
+    <div class="ancho">
+      <div class="titulo"><h2 id="proceso">Cómo trabaja un cerrajero a domicilio</h2><p>Cuatro pasos, desde tu llamada hasta que pruebas la llave.</p></div>
+      <div class="reticula pasos">
+        {PASOS.map((p) => <div><h3>{p.t}</h3><p>{p.d}</p><a class="enlace" href={p.href}>{p.ancla}</a></div>)}
+      </div>
     </div>
   </section>
+
+  <section class="seccion seccion--suave" aria-labelledby="cobertura">
+    <div class="ancho">
+      <div class="cobertura">
+        <div class="prosa">
+          <h2 id="cobertura">Cerrajería profesional en México</h2>
+          <p>Cerrajero 24 es un servicio de cerrajería profesional en México. Llevamos más de 10 años atendiendo emergencias de <a href="/servicios/apertura-de-puertas/">apertura de puertas</a>, <a href="/servicios/cambio-de-cerraduras/">cambio de cerraduras</a>, instalación de cilindros de alta seguridad y sistemas de control de acceso para hogares, condominios y empresas. Respuesta garantizada en menos de 30 minutos en zonas metropolitanas.</p>
+          <p>Todos nuestros cerrajeros están certificados, cuentan con seguro de responsabilidad civil y ofrecen precio cerrado antes de iniciar cualquier trabajo, sin sorpresas en la factura. Trabajamos con las principales marcas de seguridad: Mul-T-Lock, EVVA, Keso y Mottura. Llamada gratuita las 24 horas. Si no te abrimos, no pagas.</p>
+        </div>
+        <Foto foto="cerradura-alta-seguridad-puerta" tamanos="(min-width: 60rem) 640px, 100vw" />
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="casos">
+    <div class="ancho dos">
+      <div class="prosa">
+        <h2 id="casos">Qué hacer según tu emergencia</h2>
+        <p>Antes de llamar, unos segundos de orden ahorran tiempo. Busca tu caso, revisa el primer paso y ten listo el dato que te van a pedir.</p>
+        <Tabla titulo="Primer paso y servicio para cada caso" cab={['Qué pasó', 'Primer paso', 'Servicio']} filas={CASOS} />
+        <p>Si ya estás afuera, la guía de <a href="/blog/bienvenida/">qué hacer sin llaves fuera de casa</a> explica los primeros minutos. Si hay una persona en riesgo, llama primero al 911.</p>
+      </div>
+      <aside class="lado" aria-labelledby="lado-p">
+        <h2 id="lado-p">Prevención en casa</h2>
+        <ul>
+          <li><a href="/servicios/duplicado-de-llaves/">Llave de repuesto con alguien de confianza</a></li>
+          <li><a href="/servicios/cambio-de-cerraduras/">Cilindro nuevo al mudarte</a></li>
+          <li><a href="/servicios/cajas-fuertes/">Caja fuerte anclada al piso</a></li>
+          <li><a href="/blog/">Consejos de cerrajería</a></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <Preguntas titulo="Preguntas frecuentes sobre cerrajeros 24 horas" lista={PORTADA} />
 </BaseLayout>

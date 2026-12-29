@@ -1,0 +1,11 @@
+---
+interface Props { titulo: string; cab: readonly string[]; filas: readonly (readonly string[])[] }
+const { titulo, cab, filas } = Astro.props;
+---
+<div class="tabla" role="region" aria-label={titulo} tabindex="0">
+  <table>
+    <caption>{titulo}</caption>
+    <thead><tr>{cab.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+    <tbody>{filas.map(([a, ...r]) => <tr><th scope="row">{a}</th>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody>
+  </table>
+</div>

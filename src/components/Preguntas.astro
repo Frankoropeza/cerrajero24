@@ -1,0 +1,11 @@
+---
+import type { Pregunta } from '../data/preguntas';
+interface Props { titulo: string; lista: Pregunta[] }
+const { titulo, lista } = Astro.props;
+---
+<section class="seccion" aria-labelledby="preguntas">
+  <div class="ancho">
+    <div class="titulo"><h2 id="preguntas">{titulo}</h2></div>
+    <div class="faq">{lista.map((p) => <details><summary>{p.q}</summary><p set:html={p.a} /></details>)}</div>
+  </div>
+</section>

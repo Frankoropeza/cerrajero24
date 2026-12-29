@@ -1,0 +1,39 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Hero from '@/components/Hero.astro';
+import Lado from '@/components/Lado.astro';
+import Preguntas from '@/components/Preguntas.astro';
+import { CONTACT, LLAMAR } from '@/config/site';
+import { CONTACTO } from '@/data/preguntas';
+---
+<BaseLayout titulo="Contacto · Cerrajero de emergencia las 24 horas" descripcion="Contacto de Cerrajero 24 para emergencias y citas las 24 horas. Revisa qué datos dar por teléfono para que llegue rápido y con la herramienta correcta." foto="llamar-cerrajero-celular-llaves" migas={[{ texto: 'Contacto' }]} preguntas={CONTACTO}>
+  <Hero titulo="Cerrajero de emergencia las 24 horas" entrada="Llama a cualquier hora. Con tu ubicación y una descripción corta del problema basta para empezar." foto="llamar-cerrajero-celular-llaves">
+    <a class="btn btn--luz" href={CONTACT.tel}>{LLAMAR}</a>
+    <a class="btn btn--borde" href="#datos">Datos para la llamada</a>
+  </Hero>
+  <section class="seccion">
+    <div class="ancho dos">
+      <div class="prosa">
+        <h2>Datos de contacto</h2>
+        <dl class="datos">
+          <div><dt>Teléfono</dt><dd><a href={CONTACT.tel}>{LLAMAR}</a></dd></div>
+          <div><dt>Correo electrónico</dt><dd>{CONTACT.correo}</dd></div>
+          <div><dt>Horario</dt><dd>{CONTACT.horario}</dd></div>
+          <div><dt>Zona</dt><dd>{CONTACT.zona}</dd></div>
+        </dl>
+        <h2 id="datos">Qué decir al llamar</h2>
+        <ol>
+          <li><strong>Dónde estás.</strong> Calle, número, colonia y una referencia que se vea de noche.</li>
+          <li><strong>Qué está cerrado.</strong> Una puerta, un auto, una reja o una caja fuerte.</li>
+          <li><strong>Cómo se cerró.</strong> De golpe, con llave, con la llave rota o después de un intento de robo.</li>
+          <li><strong>Si hay alguien adentro.</strong> Un menor, una persona enferma o una mascota cambian la prioridad.</li>
+          <li><strong>Un teléfono donde te encuentren.</strong> Si el tuyo se quedó adentro, el de un vecino.</li>
+        </ol>
+        <h2>Mientras llega el cerrajero</h2>
+        <p>Espera en un lugar iluminado o con un vecino. Ten a la mano tu identificación y pregunta el nombre de quien te va a atender. Si alguien corre peligro, llama primero al 911.</p>
+      </div>
+      <Lado />
+    </div>
+  </section>
+  <Preguntas titulo="Preguntas frecuentes antes de llamar" lista={CONTACTO} />
+</BaseLayout>

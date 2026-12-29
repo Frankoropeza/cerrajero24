@@ -1,24 +1,27 @@
 ---
-import { getCollection, render } from "astro:content";
-import ArticleLayout from "@/layouts/ArticleLayout.astro";
-
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Hero from '@/components/Hero.astro';
+import Lado from '@/components/Lado.astro';
+import Preguntas from '@/components/Preguntas.astro';
+import { CONTACT, LLAMAR } from '@/config/site';
+import { getCollection, render } from 'astro:content';
 export async function getStaticPaths() {
-  const posts = await getCollection("blog", ({ data }) => !data.draft);
-  return posts.map((post) => ({
-    params: { slug: post.id },
-    props: { post },
-  }));
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
 }
-
 const { post } = Astro.props;
+const { title, seo, description, pubDate, author, tags, foto, faq } = post.data;
 const { Content } = await render(post);
 ---
-
-<ArticleLayout
-  frontmatter={{
-    ...post.data,
-    pubDate: post.data.pubDate.toISOString(),
-  }}
->
-  <Content />
-</ArticleLayout>
+<BaseLayout titulo={seo} descripcion={description} foto={foto} preguntas={faq} migas={[{ texto: 'Consejos de cerrajería', href: '/blog/' }, { texto: seo.split(' · ')[0] }]} articulo={{ titulo: title, descripcion: description, fecha: pubDate, autor: author }}>
+  <Hero titulo={title} entrada={description} foto={foto}>
+    <a class="btn btn--luz" href={CONTACT.tel}>{LLAMAR}</a>
+  </Hero>
+  <article class="seccion">
+    <div class="ancho dos">
+      <div class="prosa"><Content /><p class="temas">Temas: {tags.join(', ')}. Por {author}.</p></div>
+      <Lado />
+    </div>
+  </article>
+  <Preguntas titulo="Preguntas frecuentes si te quedas afuera" lista={faq} />
+</BaseLayout>

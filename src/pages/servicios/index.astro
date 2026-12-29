@@ -1,0 +1,39 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Hero from '@/components/Hero.astro';
+import Preguntas from '@/components/Preguntas.astro';
+import Servicios from '@/components/Servicios.astro';
+import Tabla from '@/components/Tabla.astro';
+import { CONTACT, LLAMAR } from '@/config/site';
+const FILAS = [
+  ['Apertura de puertas', 'Emergencia', 'Tipo de puerta y si tiene llave'],
+  ['Cambio de cerraduras', 'Con cita o tras una pérdida', 'Grosor de la puerta y foto de la chapa'],
+  ['Apertura de autos', 'Emergencia', 'Marca, modelo, año y ubicación'],
+  ['Cajas fuertes', 'Con cita o urgente', 'Marca, tipo de cierre y falla'],
+  ['Duplicado de llaves', 'Con cita', 'Llave original y tarjeta'],
+];
+const FAQ = [
+  { q: '¿Qué servicio necesito si perdí mis llaves?', a: 'Primero la apertura, si estás afuera, y después un <a href="/servicios/cambio-de-cerraduras/">cambio de cilindro</a> para que esas llaves ya no sirvan.' },
+  { q: '¿Se pueden resolver varios trabajos en una visita?', a: 'Sí. Menciónalos al llamar para que el cerrajero lleve las piezas y herramientas.' },
+  { q: '¿Cómo se acuerda el precio?', a: 'Se revisa la cerradura, se explica el trabajo y se define el costo antes de empezar.' },
+  { q: '¿Qué trabajos se atienden de noche?', a: 'Las emergencias se atienden a toda hora. Una instalación con varias opciones conviene agendarla de día.' },
+  { q: '¿Atienden oficinas y locales?', a: 'Sí, con autorización de quien administra el lugar.' },
+  { q: '¿Instalan control de acceso?', a: 'Sí, en hogares, condominios y empresas. Cuántas puertas y cuántas personas entran son los primeros datos.' },
+  { q: '¿Qué foto conviene tomar?', a: 'Una de frente a la cerradura y otra del canto de la puerta. En una caja fuerte, la puerta completa.' },
+  { q: '¿Qué recibo al terminar?', a: 'Las llaves probadas y la garantía por escrito.' },
+];
+---
+<BaseLayout titulo="Servicios de cerrajería · Casa, auto y negocio" descripcion="Servicios de cerrajería a domicilio: apertura de puertas y autos, cambio de cerraduras, cajas fuertes y duplicado de llaves. Compara y elige el que necesitas." foto="herramientas-de-cerrajero-maletin" migas={[{ texto: 'Servicios de cerrajería' }]} preguntas={FAQ}>
+  <Hero titulo="Servicios de cerrajería para casa, auto y negocio" entrada="Elige según lo que pasó. En cada servicio encuentras qué se revisa, qué datos dar y cómo se comprueba el trabajo." foto="herramientas-de-cerrajero-maletin">
+    <a class="btn btn--luz" href={CONTACT.tel}>{LLAMAR}</a>
+    <a class="btn btn--borde" href="#comparativa">Comparativa de servicios</a>
+  </Hero>
+  <Servicios titulo="Cinco servicios y atención de emergencias" intro="Todos se prestan a domicilio y con precio acordado antes de empezar." urgencia />
+  <section class="seccion seccion--suave" aria-labelledby="comparativa">
+    <div class="ancho">
+      <div class="titulo"><h2 id="comparativa">Comparativa de servicios de cerrajería</h2><p>Cuándo se pide cada uno y qué dato lo hace más rápido.</p></div>
+      <Tabla titulo="Cuándo pedir cada servicio" cab={['Servicio', 'Cuándo se pide', 'Dato que ayuda']} filas={FILAS} />
+    </div>
+  </section>
+  <Preguntas titulo="Preguntas frecuentes sobre los servicios" lista={FAQ} />
+</BaseLayout>

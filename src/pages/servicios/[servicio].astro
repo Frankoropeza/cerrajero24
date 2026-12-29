@@ -1,0 +1,41 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Foto from '@/components/Foto.astro';
+import Hero from '@/components/Hero.astro';
+import Lado from '@/components/Lado.astro';
+import Preguntas from '@/components/Preguntas.astro';
+import Servicios from '@/components/Servicios.astro';
+import Tabla from '@/components/Tabla.astro';
+import { CONTACT, LLAMAR } from '@/config/site';
+import { SERVICIOS } from '@/data/servicios';
+export const getStaticPaths = () => SERVICIOS.map((s) => ({ params: { servicio: s.slug }, props: { s } }));
+const { s } = Astro.props;
+---
+<BaseLayout titulo={s.titulo} descripcion={s.descripcion} foto={s.foto} migas={[{ texto: 'Servicios de cerrajería', href: '/servicios/' }, { texto: s.nombre }]} preguntas={s.faq} servicio={s.slug}>
+  <Hero titulo={s.h1} entrada={s.entrada} foto={s.foto}>
+    <a class="btn btn--luz" href={CONTACT.tel}>{LLAMAR}</a>
+    <a class="btn btn--borde" href="#preguntas">Preguntas frecuentes</a>
+  </Hero>
+  <section class="seccion">
+    <div class="ancho dos">
+      <div class="prosa">
+        {s.secciones.map((x, i) => <>
+          <h2>{x.h}</h2>
+          {x.p.map((p) => <p>{p}</p>)}
+          {x.li && <ul>{x.li.map((l) => <li>{l}</li>)}</ul>}
+          {i === 0 && <Foto foto={s.foto2} tamanos="(min-width: 60rem) 736px, 100vw" />}
+        </>)}
+        <Tabla {...s.tabla} />
+      </div>
+      <Lado menos={s.slug} />
+    </div>
+  </section>
+  <section class="seccion seccion--suave" aria-labelledby="proceso">
+    <div class="ancho">
+      <div class="titulo"><h2 id="proceso">{s.nombre}: paso a paso</h2></div>
+      <div class="reticula pasos">{s.pasos.map((p) => <div><h3>{p.t}</h3><p>{p.d}</p></div>)}</div>
+    </div>
+  </section>
+  <Preguntas titulo={`Preguntas frecuentes sobre ${s.nombre.toLowerCase()}`} lista={s.faq} />
+  <Servicios titulo="Otros servicios de cerrajería" intro="También a domicilio y con precio acordado antes de empezar." menos={s.slug} />
+</BaseLayout>

@@ -1,0 +1,11 @@
+---
+import { FOTOS, type NombreFoto } from '../data/fotos';
+interface Props { foto: NombreFoto; tamanos: string; primera?: boolean; decorativa?: boolean }
+const { foto, tamanos, primera = false, decorativa = false } = Astro.props;
+const base = `/images/${foto}`;
+---
+<img
+  src={`${base}-960.avif`} srcset={`${base}-480.avif 480w, ${base}-960.avif 960w, ${base}.avif 1536w`} sizes={tamanos}
+  width="1536" height="1024" alt={decorativa ? '' : FOTOS[foto]}
+  loading={primera ? 'eager' : 'lazy'} fetchpriority={primera ? 'high' : undefined} decoding={primera ? 'sync' : 'async'}
+/>

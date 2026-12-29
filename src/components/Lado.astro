@@ -1,0 +1,15 @@
+---
+import { CONTACT, LLAMAR } from '../config/site';
+import { SERVICIOS, ruta } from '../data/servicios';
+interface Props { menos?: string }
+const { menos } = Astro.props;
+---
+<aside class="lado" aria-labelledby="lado-s">
+  <h2 id="lado-s">Servicios de cerrajería</h2>
+  <ul>{SERVICIOS.filter((s) => s.slug !== menos).map((s) => <li><a href={ruta(s)}>{s.nombre}</a></li>)}</ul>
+  <h2>Emergencias</h2>
+  <ul>
+    <li><a href={CONTACT.tel}>{LLAMAR}</a></li>
+    <li><a href="/blog/bienvenida/">Consejos si te quedas fuera de casa</a></li>
+  </ul>
+</aside>

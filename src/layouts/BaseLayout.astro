@@ -1,54 +1,45 @@
 ---
-import "../styles/tailwind.css";
-import SEO from "@/components/SEO.astro";
-import Header from "@/components/Header.astro";
-import Footer from "@/components/Footer.astro";
+import '../styles/tokens.css';
+import '../styles/typography.css';
+import '../styles/layout.css';
+import letraTitulo from '../assets/fonts/archivo-latin-800-normal.woff2?url';
+import letraTexto from '../assets/fonts/archivo-latin-400-normal.woff2?url';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Migas from '../components/Migas.astro';
+import SEO from '../components/SEO.astro';
+import { SITE } from '../config/site';
+import type { NombreFoto } from '../data/fotos';
+import type { Pregunta } from '../data/preguntas';
+import { grafo, type Articulo, type Miga } from '../lib/seo';
 
-interface Props {
-  title: string;
-  description: string;
-}
-
-const { title, description } = Astro.props;
+interface Props { titulo: string; descripcion: string; foto: NombreFoto; migas?: Miga[]; preguntas?: Pregunta[]; servicio?: string; articulo?: Articulo; noindex?: boolean }
+const { titulo, descripcion, foto, migas: propias = [], preguntas, servicio, articulo, noindex } = Astro.props;
+const url = SITE.url + Astro.url.pathname;
+const migas = propias.length ? [{ texto: SITE.nombre, href: '/' }, ...propias] : [];
+const datos = grafo({ url, titulo, descripcion, migas, preguntas, servicio, foto, articulo });
+// GitHub Pages no permite cabeceras propias: la política de contenido va en el documento.
+const csp = "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'";
 ---
-
 <!doctype html>
 <html lang="es-MX">
   <head>
-    <SEO title={title} description={description} />
-
-    <!-- Schema LocalBusiness -->
-    <script type="application/ld+json" set:html={JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "LocalBusiness",
-      "name": "Cerrajero 24",
-      "description": "Servicio profesional de cerrajería de emergencia 24 horas. Apertura de puertas, cambio de cerraduras y más.",
-      "url": "https://cerrajero24.mx",
-      "telephone": "+34900123456",
-      "email": "info@cerrajero24.es",
-      "address": {
-        "@type": "PostalAddress",
-        "addressCountry": "MX"
-      },
-      "openingHoursSpecification": {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
-        "opens": "00:00",
-        "closes": "23:59"
-      },
-      "priceRange": "$$",
-      "image": "https://cerrajero24.mx/favicon.svg",
-      "areaServed": {
-        "@type": "Country",
-        "name": "México"
-      }
-    })} />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content={csp} />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="theme-color" content="#0b1b33" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={letraTitulo} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={letraTexto} as="font" type="font/woff2" crossorigin />
+    <SEO {titulo} {descripcion} {url} {datos} {noindex} {foto} tipo={articulo ? 'article' : 'website'} />
   </head>
-  <body class="bg-background text-secondary font-sans antialiased">
+  <body>
+    <a class="salto" href="#contenido">Saltar al contenido</a>
     <Header />
-    <main>
-      <slot />
-    </main>
+    {migas.length > 0 && <Migas migas={migas} />}
+    <main id="contenido" tabindex="-1"><slot /></main>
     <Footer />
+    <script>import '../scripts/ui';</script>
   </body>
 </html>

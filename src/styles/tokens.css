@@ -1,0 +1,23 @@
+/* Variables del sitio: el color, la letra y los espacios se cambian aquí. */
+@font-face { font-family: 'Archivo'; src: url('../assets/fonts/archivo-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Archivo'; src: url('../assets/fonts/archivo-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Archivo'; src: url('../assets/fonts/archivo-latin-800-normal.woff2') format('woff2'); font-weight: 800; font-display: swap; }
+:root {
+  color-scheme: light;
+  --c-bg: #fff;
+  --c-card: #fff;
+  --c-ink: #0b1b33;
+  --c-text: #27364b;
+  --c-muted: #4b5a70;
+  --c-accent: #1d4ed8;
+  --c-accent-dark: #173ea9;
+  --c-luz: #fbbf24;
+  --c-luz-fuerte: #fcd34d;
+  --c-line: #cfd8e6;
+  --c-soft: #eef3fb;
+  --font-display: 'Archivo', Arial, sans-serif;
+  --font-body: 'Archivo', system-ui, sans-serif;
+  --letra-chica: 0.875rem;
+  --radio: 4px;
+  --aire: clamp(2.5rem, 1.25rem + 3.5vi, 5rem);
+}

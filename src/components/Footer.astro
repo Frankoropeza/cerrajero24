@@ -1,54 +1,43 @@
 ---
-const year = new Date().getFullYear();
+import { CONTACT, LLAMAR, SITE } from '../config/site';
+import { SERVICIOS, ruta } from '../data/servicios';
 ---
-
-<footer class="bg-secondary text-gray-400 mt-16">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-      <!-- Brand -->
+<footer class="pie">
+  <section class="footer__cta" aria-labelledby="cierre-t">
+    <div class="ancho">
       <div>
-        <a href="/" class="flex items-center gap-2 text-xl font-bold text-white mb-4">
-          <span class="text-2xl">🔑</span>
-          <span class="text-accent">CERRAJERO</span>
-          <span>24</span>
-        </a>
-        <p class="text-sm">
-          Servicio profesional de cerrajería disponible las 24 horas del día,
-          los 365 días del año. Respuesta rápida y garantizada.
-        </p>
+        <h2 id="cierre-t">¿Necesitas un cerrajero ahora mismo?</h2>
+        <p>No importa la hora. Di dónde estás y qué está cerrado; un profesional estará en tu puerta en menos de 30 minutos.</p>
       </div>
-
-      <!-- Links -->
-      <div>
-        <h3 class="text-white font-semibold mb-4">Servicios</h3>
-        <ul class="space-y-2 text-sm">
-          <li>Apertura de puertas</li>
-          <li>Cambio de cerraduras</li>
-          <li>Apertura de coches</li>
-          <li>Cajas fuertes</li>
-          <li>Duplicado de llaves</li>
-          <li>Emergencias 24h</li>
-        </ul>
-      </div>
-
-      <!-- Contact -->
-      <div>
-        <h3 class="text-white font-semibold mb-4">Contacto</h3>
-        <ul class="space-y-2 text-sm">
-          <li>
-            <a href="tel:900123456" class="hover:text-accent transition-colors">
-              📞 900 123 456
-            </a>
-          </li>
-          <li>📧 info@cerrajero24.es</li>
-          <li>📍 Servicio en México</li>
-          <li>🕐 24 horas / 365 días</li>
-        </ul>
-      </div>
+      <p class="acciones">
+        <a class="btn btn--luz" href={CONTACT.tel}>{LLAMAR}</a>
+        <a class="btn btn--borde" href="/contacto/">Contacto de cerrajería</a>
+      </p>
     </div>
-
-    <div class="border-t border-gray-700 mt-8 pt-8 text-center text-sm">
-      <p>&copy; {year} Cerrajero 24. Todos los derechos reservados.</p>
+  </section>
+  <div class="pie__in ancho">
+    <div>
+      <a class="marca" href="/" translate="no">{SITE.nombre}</a>
+      <p>Servicio profesional de cerrajería disponible las 24 horas del día, los 365 días del año. Respuesta rápida y garantizada.</p>
+      <ul>
+        <li><a href={CONTACT.tel}>{LLAMAR}</a></li>
+        <li>{CONTACT.correo}</li>
+        <li>{CONTACT.zona} · {CONTACT.horario}</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Servicios</h2>
+      <ul>{SERVICIOS.map((s) => <li><a href={ruta(s)}>{s.nombre}</a></li>)}</ul>
+    </div>
+    <div>
+      <h2>Información</h2>
+      <ul>
+        <li><a href="/servicios/">Servicios de cerrajería</a></li>
+        <li><a href="/blog/">Consejos de cerrajería</a></li>
+        <li><a href="/contacto/">Contacto las 24 horas</a></li>
+        <li><a href="/sitemap-index.xml">Mapa del sitio</a></li>
+      </ul>
     </div>
   </div>
+  <div class="pie__legal"><div class="ancho"><p>© {new Date().getFullYear()} {SITE.nombre}. Todos los derechos reservados.</p></div></div>
 </footer>

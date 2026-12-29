@@ -1,0 +1,17 @@
+---
+import Foto from './Foto.astro';
+import type { NombreFoto } from '../data/fotos';
+interface Props { entrada: string; foto: NombreFoto; titulo?: string }
+const { titulo, entrada, foto } = Astro.props;
+---
+<section class="hero">
+  <div class="hero__in">
+    <div class="hero__t">
+      <h1>{titulo ?? <slot name="titulo" />}</h1>
+      <p class="entrada">{entrada}</p>
+      <div class="acciones"><slot /></div>
+      <slot name="pie" />
+    </div>
+    <div class="hero__f"><Foto foto={foto} tamanos="(min-width: 60rem) 46vw, 100vw" primera /></div>
+  </div>
+</section>

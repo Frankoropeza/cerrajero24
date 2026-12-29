@@ -1,56 +1,25 @@
 ---
-import BaseLayout from "@/layouts/BaseLayout.astro";
-import { getCollection } from "astro:content";
-
-const posts = (await getCollection("blog", ({ data }) => !data.draft))
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Foto from '@/components/Foto.astro';
+import Hero from '@/components/Hero.astro';
+import Servicios from '@/components/Servicios.astro';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 ---
-
-<BaseLayout
-  title="Blog - Consejos de Cerrajería"
-  description="Consejos profesionales sobre cerrajería, seguridad del hogar y emergencias. Aprende a proteger tu casa con expertos."
->
-  <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-    <h1 class="text-3xl md:text-4xl font-extrabold text-secondary mb-8">
-      Blog de Cerrajería
-    </h1>
-
-    {
-      posts.length === 0 ? (
-        <p class="text-gray-600">Próximamente publicaremos contenido útil sobre cerrajería y seguridad.</p>
-      ) : (
-        <div class="space-y-8">
-          {posts.map((post) => (
-            <article class="bg-white rounded-2xl p-6 shadow-md hover:shadow-lg transition-shadow border border-gray-100">
-              <div class="flex flex-wrap gap-2 mb-3">
-                {post.data.tags.map((tag: string) => (
-                  <span class="bg-primary/10 text-primary text-xs font-semibold px-3 py-1 rounded-full">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-              <h2 class="text-xl font-bold text-secondary mb-2">
-                <a href={`/blog/${post.id}`} class="hover:text-primary transition-colors">
-                  {post.data.title}
-                </a>
-              </h2>
-              <p class="text-gray-600 text-sm mb-3">{post.data.description}</p>
-              <div class="flex items-center justify-between text-sm text-gray-400">
-                <time datetime={post.data.pubDate.toISOString()}>
-                  {post.data.pubDate.toLocaleDateString("es-MX", {
-                    year: "numeric",
-                    month: "long",
-                    day: "numeric",
-                  })}
-                </time>
-                <a href={`/blog/${post.id}`} class="text-primary font-semibold hover:underline">
-                  Leer más →
-                </a>
-              </div>
-            </article>
-          ))}
-        </div>
-      )
-    }
+<BaseLayout titulo="Consejos de cerrajería · Blog de Cerrajero 24" descripcion="Consejos de cerrajería y seguridad para tu casa: qué hacer si te quedas sin llaves, cómo prevenirlo y cuándo conviene llamar a un cerrajero profesional." foto="cilindros-y-llaves-mesa-de-trabajo" migas={[{ texto: 'Consejos de cerrajería' }]}>
+  <Hero titulo="Blog de cerrajería" entrada="Consejos profesionales sobre cerrajería, seguridad del hogar y emergencias, explicados con palabras de todos los días." foto="cilindros-y-llaves-mesa-de-trabajo">
+    <a class="btn btn--luz" href="/servicios/">Servicios de cerrajería</a>
+  </Hero>
+  <section class="seccion seccion--suave" aria-labelledby="articulos">
+    <div class="ancho">
+      <div class="titulo"><h2 id="articulos">Artículos sobre llaves y cerraduras</h2></div>
+      {posts.map((p) => (
+        <article class="tarjeta tarjeta--ancha">
+          <Foto foto={p.data.foto} tamanos="(min-width: 60rem) 560px, 100vw" decorativa />
+          <div class="tarjeta__t"><h3><a href={`/blog/${p.id}/`}>{p.data.title}</a></h3><p>{p.data.description}</p></div>
+        </article>
+      ))}
+    </div>
   </section>
+  <Servicios titulo="Servicios de cerrajería a domicilio" intro="Si ya necesitas ayuda, elige el servicio según tu caso." />
 </BaseLayout>
