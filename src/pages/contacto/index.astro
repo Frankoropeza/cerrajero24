@@ -6,7 +6,7 @@ import Preguntas from '@/components/Preguntas.astro';
 import { CONTACT, LLAMAR } from '@/config/site';
 import { CONTACTO } from '@/data/preguntas';
 ---
-<BaseLayout titulo="Contacto · Cerrajero de emergencia las 24 horas" descripcion="Contacto de Cerrajero 24 para emergencias y citas las 24 horas. Revisa qué datos dar por teléfono para que llegue rápido y con la herramienta correcta." foto="llamar-cerrajero-celular-llaves" migas={[{ texto: 'Contacto' }]} preguntas={CONTACTO}>
+<BaseLayout titulo="Contacto de cerrajero de emergencia las 24 horas" descripcion="Contacto de Cerrajero 24 para emergencias y citas las 24 horas. Revisa qué datos dar por teléfono para que llegue rápido y con la herramienta correcta." foto="llamar-cerrajero-celular-llaves" migas={[{ texto: 'Contacto' }]} preguntas={CONTACTO}>
   <Hero titulo="Cerrajero de emergencia las 24 horas" entrada="Llama a cualquier hora. Con tu ubicación y una descripción corta del problema basta para empezar." foto="llamar-cerrajero-celular-llaves">
     <a class="btn btn--luz" href={CONTACT.tel}>{LLAMAR}</a>
     <a class="btn btn--borde" href="#datos">Datos para la llamada</a>

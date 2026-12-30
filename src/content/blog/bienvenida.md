@@ -1,6 +1,6 @@
 ---
 title: "Cerrajería de emergencia: lo que debes saber cuando te quedas fuera de casa"
-seo: "Sin llaves fuera de casa · Qué hacer · Cerrajero 24"
+seo: "Qué hacer si te quedas sin llaves fuera de casa"
 description: "Guía completa sobre qué hacer cuando te quedas sin llaves fuera de tu hogar. Consejos de cerrajeros profesionales para actuar con rapidez y seguridad."
 pubDate: 2026-03-10
 author: "Cerrajero 24"
