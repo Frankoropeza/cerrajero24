@@ -1,15 +1,26 @@
 ---
 import { CONTACT, LLAMAR } from '../config/site';
 import { SERVICIOS, ruta } from '../data/servicios';
-interface Props { menos?: string }
-const { menos } = Astro.props;
+import BannerLateral from './BannerLateral.astro';
+import { elegirBanner } from '../data/banners-laterales';
+interface Props {
+  menos?: string;
+  /** Las páginas de contacto y las legales van sin banner. */
+  banner?: boolean;
+}
+const { menos, banner = true } = Astro.props;
+// La lista no repite el destino que ya lleva el banner.
+const destino = banner ? elegirBanner(Astro.url.pathname)?.href : undefined;
 ---
+<div class="lado-col">
 <aside class="lado" aria-labelledby="lado-s">
   <h2 id="lado-s">Servicios de cerrajería</h2>
-  <ul>{SERVICIOS.filter((s) => s.slug !== menos).map((s) => <li><a href={ruta(s)}>{s.nombre}</a></li>)}</ul>
+  <ul>{SERVICIOS.filter((s) => s.slug !== menos && ruta(s) !== destino).map((s) => <li><a href={ruta(s)}>{s.nombre}</a></li>)}</ul>
   <h2>Emergencias</h2>
   <ul>
     <li><a href={CONTACT.tel}>{LLAMAR}</a></li>
     <li><a href="/blog/bienvenida/">Consejos si te quedas fuera de casa</a></li>
   </ul>
 </aside>
+{banner && <BannerLateral />}
+</div>

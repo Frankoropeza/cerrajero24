@@ -106,6 +106,7 @@ a, button, summary, input { touch-action: manipulation; }
 /* Texto con columna lateral */
 .dos { display: grid; gap: 2.5rem clamp(2rem, 5vi, 5rem); }
 .dos > * { min-width: 0; }
+.lado-col { display: grid; gap: 1.5rem; align-content: start; }
 .lado { align-self: start; background: #fff; border: 1px solid var(--c-line); border-radius: var(--radio); padding: 1.25rem; }
 .lado h2 { font-size: 1.25rem; margin-bottom: 0.4rem; }
 .lado h2 + ul { margin-bottom: 1.25rem; }
@@ -152,6 +153,9 @@ a, button, summary, input { touch-action: manipulation; }
   .cobertura { grid-template-columns: 1fr 1fr; }
   .dos { grid-template-columns: minmax(0, 1fr) 20rem; }
   .dos .lado { position: sticky; top: 90px; }
+  /* Con banner, la columna se fija por abajo para que el banner se vea completo. */
+  .dos .lado-col:has(.banl) { align-self: end; position: sticky; bottom: 24px; }
+  .lado-col:has(.banl) .lado { position: static; }
 }
 @media (max-width: 59.99rem) {
   .cab nav { display: none; }
